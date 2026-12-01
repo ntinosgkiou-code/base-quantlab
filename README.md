@@ -14,8 +14,6 @@
 
 **An on-chain quant lab and simulation framework for Base L2: it tells you whether a strategy survives real fees, latency and adversarial conditions *before* capital goes in.**
 
-## Abstract
-
 Base-QuantLab is a modular Python framework for building, simulating and stress-testing on-chain trading strategies on Base
 (Uniswap V2/V3, Aerodrome). It couples an execution stack (reorg-safe ingestion, a fail-closed token-safety validator, strategy and risk
 layers, an execution router) with an evaluation harness that replays **real on-chain logs** under realistic frictions (LP fees, L2 gas and
@@ -24,8 +22,8 @@ data fees, execution delay) and judges every strategy against **pass/fail gates 
 This repository documents the evaluation of **14 pre-registered configurations from six strategy families**: 1-minute multi-factor scalping,
 RSI reversion, volume breakout, cross-DEX arbitrage (including a study under Base's new 0.2 s block regime), 15-minute swing trading and
 delta-neutral funding carry. **None passed.** The negative results, and the methodology that produced them in hours instead of after a launch,
-are the deliverable. It uses an institutional-style research process (pre-registration, out-of-sample windows, clustered bootstrap, multiple-testing
-correction); it is research software and has not been audited.
+are the deliverable. The process: pre-registration, out-of-sample windows, a day-clustered bootstrap and multiple-testing correction. It is research
+software and has not been audited.
 
 ## What it does and what it solves
 
@@ -58,7 +56,7 @@ Every stage has a hypothesis, a data window, a cost model, a minimum sample size
 Time-ordered splits (in-sample / out-of-sample, or discovery / validation / holdout), robustness gates (5-minute delay, fees ×1.5, removing the top trades,
 a 50% priority-fee bid), and a rule that "insufficient data" is never a pass. Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md). Every design choice, with the alternative that was rejected and its cost, is in [docs/DECISIONS.md](docs/DECISIONS.md); the order in which the work was actually done is in [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
-## The scientific verdict
+## Results
 
 <p align="center"><img src="docs/assets/results.svg" alt="Out-of-sample net return per trade for every tested configuration" width="100%"></p>
 
@@ -165,7 +163,7 @@ python scripts/fork_test.py
 baselab/            the library (ingestion, security, quant, risk, execution, backtest, research)
 scripts/            data collection, backtests, gates, fork test, funding-carry measurement
 tests/              55 offline tests (math, state machine, router, replay, arbitrage, swing)
-docs/               methodology, results, DECISIONS (what was chosen and rejected), BUILD-LOG (honest timeline), SVG graphics, Greek working notes (original pre-registration log)
+docs/               methodology, results, DECISIONS (what was chosen and rejected), BUILD-LOG (timeline), SVG graphics, Greek working notes (original pre-registration log)
 ```
 
 ## Limitations (read before trusting any number)
@@ -184,12 +182,6 @@ docs/               methodology, results, DECISIONS (what was chosen and rejecte
 
 Research software. **Not financial advice**, no profit guarantee. Live mode is disabled unless you pass `--i-understand-risk` **and** `--max-notional`.
 Do not run it with funds you cannot afford to lose. The key in `scripts/fork_test.py` is the public default key of local test chains and holds fake ETH only.
-
-## Work with me
-
-I run independent **strategy reality checks** (a pre-registered GO/NO-GO on real on-chain data, with a short written report and reproducible code)
-and build Base/EVM bots, pre-trade safety checks and automations with tests and a paper mode. If you have a backtest or a strategy you want checked before you deploy,
-open an issue titled `Reality check` or find me at [@ntinosgkiou-code](https://github.com/ntinosgkiou-code).
 
 ## License
 
